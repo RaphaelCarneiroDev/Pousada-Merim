@@ -111,6 +111,16 @@ body{
                 .botao-reserva:hover {
                     background-color: var(--CorZap2);     
                 }
+
+                @media (max-width: 56rem){
+                    .LinkMen{
+                        display: none;
+                    }
+
+                    .botao-reserva {
+                        padding: 0.5rem 1rem;
+                    }
+                }
             }
         }
 
@@ -135,6 +145,25 @@ body{
                 max-width: 36ch;   /* linha curta, mais legível */
                 margin: 0 0 2rem;
             }
+        }
+    }
+
+    main {
+        
+        .Inicio{
+
+        }
+
+        .Quartos{
+
+        }
+
+        .SaoPedro{
+
+        }
+
+        .Localizacao{
+
         }
     }
 }
