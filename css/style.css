@@ -20,6 +20,9 @@
     --Cor006: #D1B26F;
     /* Preto */
     --Cor100: #000000;
+    /* Cor WhatsApp*/
+    --CorZap: #25D366;
+    --CorZap2: #128C7E;
 
     /* Tipografia */
     --fonte-titulo: 'Playfair Display', Georgia, serif;
@@ -64,25 +67,25 @@ body{
             right: 0;
             z-index: 100;
             height: var(--altura-menu);
-            box-sizing: border-box;          /* a altura passa a incluir o padding */
+            box-sizing: border-box;          
             padding: 0 var(--espaco-lateral);
 
-            display: flex;                   /* volta a ficar em linha */
-            align-items: center;             /* centraliza na vertical */
-            justify-content: space-between;  /* logo à esquerda, links à direita */
+            display: flex;                   
+            align-items: center;             
+            justify-content: space-between; 
 
             background-color: rgba(244, 244, 246, 0.85);
             backdrop-filter: blur(6px);
 
             .Logo img {
-                height: 3.25rem;             /* menor que a barra (4.5rem) */
+                height: 3.25rem;             
                 width: auto;
-                display: block;              /* tira um espacinho que a imagem deixa embaixo */
+                display: block;              
             }
-            /* .menu-lista continua igual */
 
             .menu-lista {
                 display: flex;
+                align-items: center;
                 gap: 2rem;
                 list-style: none;   
                 margin: 0;
@@ -92,6 +95,21 @@ body{
                 a{
                     color: inherit;
                     text-decoration: none;
+                    align-items: center;
+                    display: inline-flex;
+                    gap: 0.5rem;
+                }
+
+                .botao-reserva {
+                    background-color: var(--CorZap);
+                    color: var(--Cor000);         
+                    padding: 0.6rem 1.25rem;
+                    border-radius: 999px;          
+                    font-weight: 600;
+                }
+
+                .botao-reserva:hover {
+                    background-color: var(--CorZap2);     
                 }
             }
         }
