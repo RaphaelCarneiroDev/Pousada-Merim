@@ -25,10 +25,20 @@
     --fonte-titulo: 'Playfair Display', Georgia, serif;
     --fonte-texto: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --fonte-editorial: 'Lora', Georgia, serif;
+
+    /* Espaçamento */
+    --espaco-lateral: clamp(1.25rem, 5vw, 4rem);
+    --altura-menu: 4.5rem;
 }
 
+html {
+    scroll-behavior: smooth;                 /* rolagem suave */
+    scroll-padding-top: var(--altura-menu);
+}
 body{
     background-color: var(--Cor004);
+    margin: 0;
+
     h1, h2, h3, h4{
         font-family: var(--fonte-titulo);
     }
@@ -38,7 +48,9 @@ body{
     }
 
     header{
-        background-image:linear-gradient(rgba(11, 35, 71, 0.6), rgba(11, 35, 71, 0.3)),
+        display: flex;
+        flex-direction: column; 
+        background-image:linear-gradient(90deg, rgba(11, 35, 71, 0.85) 0%, rgba(11, 35, 71, 0.35) 70%),
         url("../assets/imagens/Fachada.png");
         background-size: cover;
         background-position: center;
@@ -46,27 +58,65 @@ body{
         min-height: 85vh; 
             
         .menu {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background-color: var(--Cor004);
+            position: fixed;
+            top: 0.75rem;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            height: var(--altura-menu);
+            box-sizing: border-box;          /* a altura passa a incluir o padding */
+            padding: 0 var(--espaco-lateral);
 
-            .Logo img{
-                height: 5.5rem;   /* ~56px; ajuste a gosto */
+            display: flex;                   /* volta a ficar em linha */
+            align-items: center;             /* centraliza na vertical */
+            justify-content: space-between;  /* logo à esquerda, links à direita */
+
+            background-color: rgba(244, 244, 246, 0.85);
+            backdrop-filter: blur(6px);
+
+            .Logo img {
+                height: 3.25rem;             /* menor que a barra (4.5rem) */
                 width: auto;
+                display: block;              /* tira um espacinho que a imagem deixa embaixo */
             }
+            /* .menu-lista continua igual */
 
             .menu-lista {
                 display: flex;
                 gap: 2rem;
-                list-style: none;   /* tira as bolinhas */
+                list-style: none;   
                 margin: 0;
                 padding: 0;
                 color: var(--Cor001);
+
+                a{
+                    color: inherit;
+                    text-decoration: none;
+                }
             }
         }
 
         .hero {
+            flex: 1;                       
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;  
+            padding: calc(var(--altura-menu) + 2rem) var(--espaco-lateral) 2rem;
+            color: var(--Cor000); 
+
+            h1{
+                font-size: clamp(2.25rem, 6vw, 4rem);  /* cresce com a tela */
+                line-height: 1.1;
+                margin: 0 0 1rem;
+                max-width: 14ch;
+            }
+
+            p {
+                font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+                line-height: 1.6;
+                max-width: 36ch;   /* linha curta, mais legível */
+                margin: 0 0 2rem;
+            }
         }
     }
 }
