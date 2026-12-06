@@ -33,19 +33,36 @@ body{
         font-family: var(--fonte-titulo);
     }
 
-    p {
+    p, a {
         font-family: var(--fonte-texto);
     }
 
     header{
-        background-image: url("../assets/imagens/Fachada.png");  
-        
-        .TopMenu {
-            display: grid;
-            grid-template-columns: auto;
-
-            .image {
+        background-image:linear-gradient(rgba(11, 35, 71, 0.6), rgba(11, 35, 71, 0.3)),
+        url("../assets/imagens/Fachada.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 85vh; 
             
+        .menu {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--Cor004);
+
+            .Logo img{
+                height: 5.5rem;   /* ~56px; ajuste a gosto */
+                width: auto;
+            }
+
+            .menu-lista {
+                display: flex;
+                gap: 2rem;
+                list-style: none;   /* tira as bolinhas */
+                margin: 0;
+                padding: 0;
+                color: var(--Cor001);
             }
         }
 
