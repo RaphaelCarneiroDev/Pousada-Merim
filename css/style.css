@@ -35,7 +35,8 @@
 }
 
 html {
-    scroll-behavior: smooth;                 /* rolagem suave */
+    scroll-behavior: smooth;
+    scrollbar-color: var(--Cor001);
     scroll-padding-top: var(--altura-menu);
 }
 body{
@@ -190,10 +191,74 @@ body{
             }
         }
 
-
-
         .Quartos{
+            padding: 5rem var(--espaco-lateral);
+            background-color: var(--Cor003);
 
+            .quartos-cabecalho {
+                text-align: center;
+                margin-bottom: 3.5rem;
+
+                h2 {
+                    font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+                    color: var(--Cor001);
+                    margin: 0 0 0.75rem;
+                }
+
+                p{
+                    margin: 0 auto;
+                }
+            }
+
+            .quarto{
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                align-items: center;
+                max-width: 70rem;
+                margin: 0 auto 10px;
+
+                .quarto-imagem {
+                    margin: 0;
+
+                    img{
+                        width: 100%;
+                        aspect-ratio: 4/3;
+                        object-fit: cover;
+                        border-radius: 8px;
+                        display: block;
+                    }
+                }
+
+                .quarto-text {
+                    h3{
+                        font-size: clamp(1.5rem, 3vw, 2rem);
+                        color: var(--Cor001);
+                        margin: 0 0 0.75rem;
+                    }
+                    
+                    p {
+                        line-height: 1.7;
+                        color: var(--Cor100);
+                        max-width: 55ch;
+                    }
+                }
+                
+                @media (min-width: 56rem) {
+                    &:nth-of-type(even) .quarto-imagem {
+                        order: 2;
+                    }
+                    &:nth-of-type(even) .quarto-text {
+                       justify-self: end;  
+                    }
+                }
+
+                @media (max-width: 56rem) {
+                    grid-template-columns: 1fr;
+                    gap: 1rem;
+                    margin-bottom: 3rem;
+                }
+            }
         }
 
         .SaoPedro{
