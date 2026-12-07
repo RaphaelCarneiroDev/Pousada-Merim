@@ -24,6 +24,9 @@
     --CorZap: #25D366;
     --CorZap2: #128C7E;
 
+    --CorGrafite: #252329;
+    --CorTextoSuave: #B8B5BC;
+
     /* Tipografia */
     --fonte-titulo: 'Playfair Display', Georgia, serif;
     --fonte-texto: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -265,30 +268,84 @@ body{
 
         }
 
-        .Localizacao{
-            background-color: var(--Cor004);
+        .Localizacao {
+            background-color: var(--CorGrafite);
+            padding: 4rem var(--espaco-lateral);
 
-            .localizacao-text {
-                padding: 4rem var(--espaco-lateral) 2rem;
-                text-align: center;
+            .localizacao-conteudo {
+                display: grid;
+                grid-template-columns: 1fr 1.2fr;
+                gap: 3rem;
+                align-items: center;
+                max-width: 70rem;
+                margin: 0 auto;
+            }
 
-                h2{
-                    font-size: clamp(1.9rem, 4.5vw, 2.75rem);
-                    color: var(--Cor001);
-                    margin: 0 0 1rem;
+            .localizacao-info {
+                h2 {
+                    color: var(--Cor000);
+                    font-size: clamp(1.9rem, 4vw, 2.5rem);
+                    margin: 0 0 0.35rem;
                 }
 
-                p{
-                    margin: 0 auto 0 0.5rem;
-                    line-height: 1.7;
+                .localizacao-subtitulo {
+                    margin: 0 0 2rem;
+                    color: var(--Cor006);
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    letter-spacing: 0.12em;     /* espaçamento entre as letras */
+                    text-transform: uppercase;
                 }
+            }
+
+            .localizacao-lista {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: grid;
+                gap: 1.5rem;
+
+                li {
+                    display: flex;
+                    gap: 1rem;
+                    align-items: flex-start;
+                }
+
+                i {
+                    width: 1.5rem;              /* mesma largura para alinhar os textos */
+                    margin-top: 0.2rem;
+                    font-size: 1.25rem;
+                    text-align: center;
+                    color: var(--Cor006);
+                }
+
+                strong {
+                    display: block;
+                    color: var(--Cor000);
+                }
+
+                span, a {
+                    color: var(--CorTextoSuave);
+                    line-height: 1.6;
+                    text-decoration: none;
+                }
+
+                a:hover { color: var(--Cor006); }
             }
 
             .localizacao-mapa {
                 display: block;
                 width: 100%;
-                height: clamp(16rem, 35vw, 22rem);
+                height: clamp(16rem, 30vw, 22rem);
                 border: 0;
+                border-radius: 16px;
+            }
+
+            @media (max-width: 56rem) {
+                .localizacao-conteudo {
+                    grid-template-columns: 1fr;   /* info em cima, mapa embaixo */
+                    gap: 2rem;
+                }
             }
         }
     }
