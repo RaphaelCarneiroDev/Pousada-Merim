@@ -75,8 +75,8 @@ body{
             align-items: center;             
             justify-content: space-between; 
 
-            background-color: rgba(244, 244, 246, 0.85);
-            backdrop-filter: blur(6px);
+            background-color: rgba(244, 244, 246, 0.756);
+            backdrop-filter: blur(8px);
 
             .Logo img {
                 height: 3.25rem;             
@@ -266,7 +266,30 @@ body{
         }
 
         .Localizacao{
+            background-color: var(--Cor004);
 
+            .localizacao-text {
+                padding: 4rem var(--espaco-lateral) 2rem;
+                text-align: center;
+
+                h2{
+                    font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+                    color: var(--Cor001);
+                    margin: 0 0 1rem;
+                }
+
+                p{
+                    margin: 0 auto 0 0.5rem;
+                    line-height: 1.7;
+                }
+            }
+
+            .localizacao-mapa {
+                display: block;
+                width: 100%;
+                height: clamp(16rem, 35vw, 22rem);
+                border: 0;
+            }
         }
     }
 }
