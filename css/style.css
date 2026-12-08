@@ -66,20 +66,25 @@ body{
             
         .menu {
             position: fixed;
-            top: 0.75rem;
+            top: 0;
             left: 0;
             right: 0;
             z-index: 100;
             height: var(--altura-menu);
             box-sizing: border-box;          
             padding: 0 var(--espaco-lateral);
-
             display: flex;                   
             align-items: center;             
             justify-content: space-between; 
-
             background-color: rgba(244, 244, 246, 0.756);
             backdrop-filter: blur(8px);
+            transition: background-color 0.3s, box-shadow 0.3s;
+
+            &.rolado{
+                background-color: var(--Cor003);
+                backdrop-filter: none;
+                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+            }
 
             .Logo img {
                 height: 3.25rem;             
