@@ -354,4 +354,86 @@ body{
             }
         }
     }
+
+    footer {
+        background-color: var(--Cor001);
+        border-top: 3px solid var(--Cor006);
+        color: var(--Cor000);
+        padding: 3rem var(--espaco-lateral) 1.5rem;
+
+        .rodape-conteudo {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            max-width: 70rem;
+            margin: 0 auto;
+        }
+
+        .rodape-marca {
+            img {
+                height: 4rem;
+                width: auto;
+                display: block;
+                margin-bottom: 1rem;
+            }
+            p{
+                margin: 0;
+                color: var(--Cor005);
+            }
+        }
+
+        .rodape-menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.25rem;
+        }
+
+        .rodape-menu a {
+            display: inline-block;
+            padding: 0.4rem 0;
+            font-family: var(--fonte-titulo);
+            font-size: 1.15rem;
+            color: var(--Cor000);
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+                text-decoration-color: var(--Cor006);
+                text-underline-offset: 0.35rem;
+            }
+        }
+
+        .rodape-contato {
+            margin-top: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border: 2px solid var(--CorZap);
+            border-radius: 999px;
+            color: var(--CorZap);
+            font-family: var(--fonte-texto);
+            font-width: 600;
+            font-size: 1rem;
+
+            &:hover{
+                background-color: var(--CorZap);
+                color: var(--CorGrafite);
+                text-decoration: none;
+            }
+        }
+
+        .rodape-direitos{
+            max-width: 70rem;
+            margin: 2.5rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.875rem;
+            color: var(--Cor005);
+        }
+        
+        @media (max-width: 56rem) {
+            .rodape-conteudo { grid-template-columns: 1fr; }
+        }
+    }
 }
